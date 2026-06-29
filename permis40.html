@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>PERMIS 40 - Auto Ecole Talal El Makhfi</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.2/babel.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: #0a0a0a; }
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: #111; }
+    ::-webkit-scrollbar-thumb { background: #dc1414; border-radius: 10px; }
+  </style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+
+const translations = {
+  ar: {
+    title: "PERMIS 40",
+    subtitle: "AUTO ECOLE TALAL EL MAKHFI",
+    start: "ابدأ الامتحان",
+    next: "السؤال التالي",
+    finish: "إنهاء الامتحان",
+    result: "نتيجتك",
+    correct: "إجابة صحيحة ✓",
+    wrong: "إجابة خاطئة ✗",
+    correctAnswer: "الجواب الصحيح:",
+    question: "سؤال",
+    of: "من",
+    passed: "ناجح 🎉",
+    failed: "راسب 😔",
+    passMessage: "مبروك! اجتزت الامتحان بنجاح",
+    failMessage: "حاول مرة أخرى، أنت قادر!",
+    retry: "إعادة الامتحان",
+    score: "النقطة",
+    lang: "FR",
+    questions: "عدد الأسئلة",
+    passScore: "نقطة النجاح",
+    time: "الوقت",
+    noLimit: "بدون حد",
+  },
+  fr: {
+    title: "PERMIS 40",
+    subtitle: "AUTO ECOLE TALAL EL MAKHFI",
+    start: "Commencer l'examen",
+    next: "Question suivante",
+    finish: "Terminer l'examen",
+    result: "Votre résultat",
+    correct: "Bonne réponse ✓",
+    wrong: "Mauvaise réponse ✗",
+    correctAnswer: "La bonne réponse:",
+    question: "Question",
+    of: "sur",
+    passed: "Réussi 🎉",
+    failed: "Échoué 😔",
+    passMessage: "Félicitations! Vous avez réussi",
+    failMessage: "Réessayez, vous en êtes capable!",
+    retry: "Recommencer",
+    score: "Note",
+    lang: "AR",
+    questions: "Nombre de questions",
+    passScore: "Note de passage",
+    time: "Durée",
+    noLimit: "Sans limite",
+  },
+};
+
+const questions = [
+  {
+    ar: { question: "ما هو الحد الأقصى للسرعة داخل المدن؟", options: ["40 كم/س", "60 كم/س", "80 كم/س", "100 كم/س"], correct: 1, explanation: "الحد الأقصى للسرعة داخل المدن هو 60 كم/س" },
+    fr: { question: "Vitesse maximale en agglomération?", options: ["40 km/h", "60 km/h", "80 km/h", "100 km/h"], correct: 1, explanation: "La vitesse maximale en agglomération est de 60 km/h" },
+  },
+  {
+    ar: { question: "ما معنى الضوء الأحمر في إشارة المرور؟", options: ["تمشي ببطء", "استعد للتوقف", "قف تماماً", "تجاوز مسموح"], correct: 2, explanation: "الضوء الأحمر يعني التوقف التام قبل خط التوقف" },
+    fr: { question: "Que signifie le feu rouge?", options: ["Ralentir", "Se préparer à s'arrêter", "S'arrêter complètement", "Dépasser autorisé"], correct: 2, explanation: "Le feu rouge signifie s'arrêter complètement" },
+  },
+  {
+    ar: { question: "من له الأولوية في دوار غير مؤشر عليه؟", options: ["من جاء من اليسار", "من جاء من اليمين", "من هو داخل الدوار", "السيارة الأكبر"], correct: 2, explanation: "في الدوار، الأولوية لمن هو داخله" },
+    fr: { question: "Priorité dans un rond-point non signalisé?", options: ["Venant de gauche", "Venant de droite", "Circulant dans le rond-point", "Le plus grand véhicule"], correct: 2, explanation: "Dans un rond-point, priorité à ceux qui y circulent" },
+  },
+  {
+    ar: { question: "ما هو الحد الأقصى للسرعة خارج المدن على الطريق العادي؟", options: ["80 كم/س", "100 كم/س", "120 كم/س", "140 كم/س"], correct: 1, explanation: "الحد الأقصى خارج المدن على الطريق العادي هو 100 كم/س" },
+    fr: { question: "Vitesse maximale hors agglomération sur route ordinaire?", options: ["80 km/h", "100 km/h", "120 km/h", "140 km/h"], correct: 1, explanation: "La vitesse maximale hors agglomération est de 100 km/h" },
+  },
+  {
+    ar: { question: "متى يجب استخدام الأضواء الأمامية؟", options: ["فقط ليلاً", "في الضباب والمطر", "ليلاً وفي الضباب", "دائماً"], correct: 2, explanation: "يجب استخدام الأضواء الأمامية ليلاً وفي حالات الضباب والمطر الشديد" },
+    fr: { question: "Quand utiliser les phares?", options: ["Seulement la nuit", "Dans le brouillard", "La nuit et dans le brouillard", "Toujours"], correct: 2, explanation: "Les phares doivent être utilisés la nuit et par temps de brouillard" },
+  },
+  {
+    ar: { question: "ما هي المسافة الأمان الواجب احترامها بين السيارات؟", options: ["10 متر", "ثانيتان على الأقل", "5 أمتار", "50 متر"], correct: 1, explanation: "يجب الحفاظ على مسافة زمنية لا تقل عن ثانيتين" },
+    fr: { question: "Distance de sécurité entre les véhicules?", options: ["10 mètres", "Au moins 2 secondes", "5 mètres", "50 mètres"], correct: 1, explanation: "Il faut maintenir un intervalle d'au moins 2 secondes" },
+  },
+  {
+    ar: { question: "هل يمكن استخدام الهاتف أثناء القيادة؟", options: ["نعم إذا كان الطريق فارغاً", "نعم بيد واحدة فقط", "لا، إلا بمجموعة يدوية حرة", "نعم في المناطق الحضرية"], correct: 2, explanation: "يُحظر استخدام الهاتف أثناء القيادة إلا بواسطة مجموعة يدوية حرة" },
+    fr: { question: "Peut-on utiliser son téléphone en conduisant?", options: ["Oui si route dégagée", "Oui avec une main", "Non, sauf kit mains-libres", "Oui en zone urbaine"], correct: 2, explanation: "L'utilisation du téléphone est interdite sauf avec un kit mains-libres" },
+  },
+  {
+    ar: { question: "ما هو الحد الأقصى لنسبة الكحول في الدم أثناء القيادة؟", options: ["0.5 غ/ل", "0.2 غ/ل", "0.0 غ/ل", "1.0 غ/ل"], correct: 0, explanation: "الحد الأقصى المسموح به لنسبة الكحول في الدم هو 0.5 غ/ل" },
+    fr: { question: "Taux d'alcoolémie maximal autorisé?", options: ["0,5 g/l", "0,2 g/l", "0,0 g/l", "1,0 g/l"], correct: 0, explanation: "Le taux d'alcoolémie maximal autorisé est de 0,5 g/l" },
+  },
+  {
+    ar: { question: "ما معنى الخط الأبيض المتقطع في منتصف الطريق؟", options: ["ممنوع التجاوز", "التجاوز مسموح", "ممر للمشاة", "توقف مؤقت"], correct: 1, explanation: "الخط الأبيض المتقطع يعني أن التجاوز مسموح عند التأكد من السلامة" },
+    fr: { question: "Ligne blanche discontinue au centre de la route?", options: ["Dépassement interdit", "Dépassement autorisé", "Passage piéton", "Arrêt temporaire"], correct: 1, explanation: "La ligne discontinue signifie que le dépassement est autorisé" },
+  },
+  {
+    ar: { question: "ما هي أولى الخطوات عند وقوع حادث؟", options: ["مغادرة المكان", "تأمين المكان والاتصال بالمساعدة", "تحريك المصابين", "الاتصال بشركة التأمين فقط"], correct: 1, explanation: "عند وقوع حادث، يجب أولاً تأمين المكان ثم الاتصال بالمساعدة" },
+    fr: { question: "Première chose à faire lors d'un accident?", options: ["Quitter les lieux", "Sécuriser et appeler les secours", "Déplacer les blessés", "Appeler l'assurance"], correct: 1, explanation: "En cas d'accident, sécuriser les lieux puis appeler les secours" },
+  },
+];
+
+const PASS_SCORE = 7;
+
+function App() {
+  const [lang, setLang] = React.useState("ar");
+  const [screen, setScreen] = React.useState("home");
+  const [currentQ, setCurrentQ] = React.useState(0);
+  const [selected, setSelected] = React.useState(null);
+  const [answers, setAnswers] = React.useState([]);
+  const [showFeedback, setShowFeedback] = React.useState(false);
+
+  const t = translations[lang];
+  const isRTL = lang === "ar";
+
+  const score = answers.filter(a => a.selected === a.correct).length;
+  const passed = score >= PASS_SCORE;
+  const q = questions[currentQ] ? questions[currentQ][lang] : null;
+
+  const startQuiz = () => {
+    setCurrentQ(0); setAnswers([]); setSelected(null); setShowFeedback(false); setScreen("quiz");
+  };
+
+  const handleSelect = (idx) => {
+    if (showFeedback) return;
+    setSelected(idx);
+    setShowFeedback(true);
+    setAnswers(prev => [...prev, { question: currentQ, selected: idx, correct: questions[currentQ][lang].correct }]);
+  };
+
+  const handleNext = () => {
+    if (currentQ < questions.length - 1) {
+      setCurrentQ(c => c + 1); setSelected(null); setShowFeedback(false);
+    } else {
+      setScreen("result");
+    }
+  };
+
+  const letters = isRTL ? ["أ", "ب", "ج", "د"] : ["A", "B", "C", "D"];
+
+  return (
+    <div style={{
+      minHeight: "100vh",
+      background: "linear-gradient(160deg, #0a0a0a 0%, #1a0000 60%, #0a0a0a 100%)",
+      display: "flex", flexDirection: "column", alignItems: "center",
+      fontFamily: isRTL ? "'Cairo', Arial, sans-serif" : "'Poppins', Arial, sans-serif",
+      padding: "16px", direction: isRTL ? "rtl" : "ltr",
+    }}>
+
+      {/* HEADER */}
+      <div style={{ width: "100%", maxWidth: 440, display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 20, paddingTop: 8 }}>
+        <div>
+          <div style={{ color: "#fff", fontWeight: 900, fontSize: 20, letterSpacing: 2, textShadow: "0 0 20px rgba(220,20,20,0.8)" }}>
+            PERMIS <span style={{ color: "#E8B800" }}>40</span>
+          </div>
+          <div style={{ color: "rgba(255,255,255,0.4)", fontSize: 9, letterSpacing: 1, fontWeight: 600 }}>AUTO ECOLE TALAL EL MAKHFI</div>
+        </div>
+        <button onClick={() => setLang(lang === "ar" ? "fr" : "ar")} style={{
+          background: "rgba(220,20,20,0.2)", border: "1.5px solid rgba(220,20,20,0.5)",
+          color: "#fff", borderRadius: 20, padding: "6px 16px", cursor: "pointer",
+          fontSize: 13, fontWeight: 700, letterSpacing: 1,
+        }}>{t.lang}</button>
+      </div>
+
+      {/* HOME */}
+      {screen === "home" && (
+        <div style={{ width: "100%", maxWidth: 440, background: "rgba(255,255,255,0.04)", borderRadius: 24, border: "1px solid rgba(220,20,20,0.2)", padding: 28, boxShadow: "0 20px 60px rgba(0,0,0,0.6)" }}>
+          <div style={{ textAlign: "center", fontSize: 64, marginBottom: 12 }}>🚗</div>
+          <div style={{ color: "#fff", fontSize: 36, fontWeight: 900, textAlign: "center", letterSpacing: 3, textShadow: "0 0 30px rgba(220,20,20,0.6)" }}>
+            PERMIS <span style={{ color: "#E8B800" }}>40</span>
+          </div>
+          <div style={{ color: "rgba(255,255,255,0.4)", fontSize: 11, textAlign: "center", marginBottom: 6, letterSpacing: 1.5, fontWeight: 600 }}>AUTO ECOLE TALAL EL MAKHFI</div>
+          <div style={{ width: 60, height: 3, background: "linear-gradient(90deg, #dc1414, #E8B800)", borderRadius: 10, margin: "0 auto 24px" }}></div>
+
+          <div style={{ background: "rgba(220,20,20,0.08)", border: "1px solid rgba(220,20,20,0.25)", borderRadius: 14, padding: "14px 18px", marginBottom: 24 }}>
+            {[
+              [t.questions, questions.length],
+              [t.passScore, `${PASS_SCORE}/${questions.length}`],
+              [t.time, t.noLimit],
+            ].map(([label, val], i) => (
+              <div key={i} style={{ display: "flex", justifyContent: "space-between", color: "rgba(255,255,255,0.7)", fontSize: 14, marginBottom: i < 2 ? 8 : 0 }}>
+                <span>{label}</span>
+                <span style={{ color: "#E8B800", fontWeight: 700 }}>{val}</span>
+              </div>
+            ))}
+          </div>
+
+          <button onClick={startQuiz} style={{
+            width: "100%", background: "linear-gradient(135deg, #dc1414, #a00000)",
+            border: "none", borderRadius: 16, padding: "16px", color: "#fff",
+            fontWeight: 800, fontSize: 17, cursor: "pointer", letterSpacing: 1,
+            boxShadow: "0 8px 24px rgba(220,20,20,0.5)", textTransform: "uppercase",
+          }}>{t.start}</button>
+        </div>
+      )}
+
+      {/* QUIZ */}
+      {screen === "quiz" && q && (
+        <div style={{ width: "100%", maxWidth: 440, background: "rgba(255,255,255,0.04)", borderRadius: 24, border: "1px solid rgba(220,20,20,0.2)", padding: 28, boxShadow: "0 20px 60px rgba(0,0,0,0.6)" }}>
+          {/* Progress */}
+          <div style={{ width: "100%", height: 4, background: "rgba(255,255,255,0.08)", borderRadius: 10, marginBottom: 20, overflow: "hidden" }}>
+            <div style={{ height: "100%", width: `${((currentQ + 1) / questions.length) * 100}%`, background: "linear-gradient(90deg, #dc1414, #E8B800)", borderRadius: 10, transition: "width 0.4s" }} />
+          </div>
+
+          <div style={{ color: "rgba(255,255,255,0.4)", fontSize: 12, marginBottom: 8, letterSpacing: 1, textTransform: "uppercase", fontWeight: 600 }}>
+            {t.question} {currentQ + 1} {t.of} {questions.length}
+          </div>
+          <div style={{ color: "#fff", fontSize: 17, fontWeight: 700, marginBottom: 22, lineHeight: 1.7 }}>{q.question}</div>
+
+          {q.options.map((opt, idx) => {
+            let bg = "rgba(255,255,255,0.04)", border = "1.5px solid rgba(255,255,255,0.08)", opacity = 1;
+            if (showFeedback) {
+              if (idx === q.correct) { bg = "rgba(34,197,94,0.2)"; border = "1.5px solid #22c55e"; }
+              else if (idx === selected) { bg = "rgba(220,20,20,0.2)"; border = "1.5px solid #dc1414"; }
+              else opacity = 0.35;
+            }
+            return (
+              <button key={idx} onClick={() => handleSelect(idx)} style={{
+                width: "100%", background: bg, border, borderRadius: 14,
+                padding: "13px 16px", color: "#fff", fontSize: 15, fontWeight: 500,
+                marginBottom: 10, cursor: "pointer", textAlign: isRTL ? "right" : "left",
+                display: "flex", alignItems: "center", gap: 12, opacity,
+              }}>
+                <span style={{
+                  width: 28, height: 28, borderRadius: 8, background: "rgba(220,20,20,0.2)",
+                  border: "1px solid rgba(220,20,20,0.4)", display: "flex", alignItems: "center",
+                  justifyContent: "center", fontSize: 13, fontWeight: 700, flexShrink: 0, color: "#E8B800",
+                }}>{letters[idx]}</span>
+                {opt}
+              </button>
+            );
+          })}
+
+          {showFeedback && (
+            <>
+              <div style={{
+                borderRadius: 12, padding: "12px 16px", marginBottom: 14, fontSize: 14, fontWeight: 600,
+                background: selected === q.correct ? "rgba(34,197,94,0.15)" : "rgba(220,20,20,0.15)",
+                color: selected === q.correct ? "#4ade80" : "#ff6b6b",
+                border: `1px solid ${selected === q.correct ? "#22c55e" : "#dc1414"}`,
+              }}>
+                {selected === q.correct ? t.correct : t.wrong}
+                {selected !== q.correct && (
+                  <div style={{ color: "rgba(255,255,255,0.6)", fontWeight: 400, marginTop: 4, fontSize: 13 }}>
+                    {t.correctAnswer} {q.options[q.correct]}
+                  </div>
+                )}
+              </div>
+              <button onClick={handleNext} style={{
+                width: "100%", background: "linear-gradient(135deg, #dc1414, #a00000)",
+                border: "none", borderRadius: 14, padding: "14px", color: "#fff",
+                fontWeight: 800, fontSize: 16, cursor: "pointer", textTransform: "uppercase", letterSpacing: 1,
+              }}>{currentQ < questions.length - 1 ? t.next : t.finish}</button>
+            </>
+          )}
+        </div>
+      )}
+
+      {/* RESULT */}
+      {screen === "result" && (
+        <div style={{ width: "100%", maxWidth: 440, background: "rgba(255,255,255,0.04)", borderRadius: 24, border: "1px solid rgba(220,20,20,0.2)", padding: 28, boxShadow: "0 20px 60px rgba(0,0,0,0.6)" }}>
+          <div style={{
+            width: 120, height: 120, borderRadius: "50%",
+            background: passed ? "linear-gradient(135deg, #22c55e, #16a34a)" : "linear-gradient(135deg, #dc1414, #7f0000)",
+            display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center",
+            margin: "0 auto 24px",
+            boxShadow: passed ? "0 0 40px rgba(34,197,94,0.4)" : "0 0 40px rgba(220,20,20,0.5)",
+            border: `3px solid ${passed ? "#4ade80" : "#E8B800"}`,
+          }}>
+            <div style={{ color: "#fff", fontSize: 36, fontWeight: 900, lineHeight: 1 }}>{score}</div>
+            <div style={{ color: "rgba(255,255,255,0.7)", fontSize: 14 }}>/ {questions.length}</div>
+          </div>
+
+          <div style={{ textAlign: "center", fontSize: 22, fontWeight: 800, color: passed ? "#4ade80" : "#E8B800", marginBottom: 8, letterSpacing: 1 }}>
+            {passed ? t.passed : t.failed}
+          </div>
+          <div style={{ textAlign: "center", color: "rgba(255,255,255,0.55)", fontSize: 15, marginBottom: 24 }}>
+            {passed ? t.passMessage : t.failMessage}
+          </div>
+
+          <div style={{ background: "rgba(220,20,20,0.08)", border: "1px solid rgba(220,20,20,0.2)", borderRadius: 14, padding: "14px 18px", marginBottom: 24 }}>
+            {answers.map((a, i) => (
+              <div key={i} style={{ display: "flex", justifyContent: "space-between", color: "rgba(255,255,255,0.6)", fontSize: 13, marginBottom: 6 }}>
+                <span>{t.question} {i + 1}</span>
+                <span style={{ color: a.selected === a.correct ? "#4ade80" : "#ff6b6b", fontWeight: 700 }}>
+                  {a.selected === a.correct ? "✓" : "✗"}
+                </span>
+              </div>
+            ))}
+          </div>
+
+          <button onClick={startQuiz} style={{
+            width: "100%", background: "linear-gradient(135deg, #dc1414, #a00000)",
+            border: "none", borderRadius: 14, padding: "14px", color: "#fff",
+            fontWeight: 800, fontSize: 16, cursor: "pointer", textTransform: "uppercase", letterSpacing: 1,
+          }}>{t.retry}</button>
+        </div>
+      )}
+
+      <div style={{ color: "rgba(255,255,255,0.15)", fontSize: 11, marginTop: 20, textAlign: "center", letterSpacing: 1 }}>
+        PERMIS 40 • AUTO ECOLE TALAL EL MAKHFI
+      </div>
+    </div>
+  );
+}
+
+ReactDOM.render(<App />, document.getElementById("root"));
+</script>
+</body>
+</html>
